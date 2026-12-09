@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite index uses natural degrees, which exhaust integers n ≥ 2. Repeated roots are permitted. The zero algebra has no noncritical point.",
+      "clause": "algebra-degree-and-roots",
+      "conclusion": "The expression is evaluated at points of the same algebra A and n is the number of monic linear factors.",
+      "definitions": "The type class models a commutative complex C*-algebra and also admits unital instances. Fin n indexes n roots with multiplicities.",
+      "dependencies": "The algebra structure and norm come from Mathlib.Analysis.CStarAlgebra.Classes.",
+      "hypotheses": "The degree is at least two. The source gives a split product with all factors in A and imposes no distinctness or invertibility assumptions.",
+      "nonvacuity": "The domain includes ℂ and C(S¹, ℂ). For example, P(t) = t² and z = 1 in ℂ satisfy the degree and noncriticality hypotheses.",
+      "quantifiers": "Universal quantification over the algebra carrier, its C*-algebra instance, the degree, the root tuple and the evaluation point.",
+      "scope_and_credit": "Krishna, arXiv:2206.08154v1, pp. 4–5, Conjecture 2.1. The manuscript states Lean's Type 0 carrier convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All products in P have length n ≥ 2. The empty-list value is unreachable in the target.",
+      "clause": "polynomial-evaluation",
+      "conclusion": "The definition evaluates the split product P(t) with one factor per index.",
+      "definitions": "List.ofFn enumerates each factor by its index, and factorProd multiplies a nonempty list by recursion with its singleton as the base case.",
+      "dependencies": "The list operations, subtraction and multiplication are provided by Lean and Mathlib.",
+      "hypotheses": "At least two factors are present. Associativity holds in A and the product can be evaluated without a unit.",
+      "nonvacuity": "The formula includes the quadratic P(t) = (t − a₁)(t − a₂) at n = 2.",
+      "quantifiers": "For each root tuple, evaluation is defined for every t in A.",
+      "scope_and_credit": "The factor product is given at the start of Krishna's Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 2 each summand is a singleton product and the derivative is (t − a₂) + (t − a₁).",
+      "clause": "algebraic-derivative",
+      "conclusion": "The finite sum gives the algebraic derivative used by Krishna.",
+      "definitions": "Deleting index j leaves exactly the n − 1 other factors and retains multiplicity when roots coincide.",
+      "dependencies": "Finite sums use Mathlib.Algebra.BigOperators.Group.Finset.Basic.",
+      "hypotheses": "The degenerate empty-product case is excluded by n ≥ 2.",
+      "nonvacuity": "The derivative takes a nonzero value at z = 1 for P(t) = t² over ℂ.",
+      "quantifiers": "For each evaluation point take the sum over every factor index j.",
+      "scope_and_credit": "Krishna defines the omission formula on preprint p. 4. The journal clarifies its algebraic meaning on p. 43.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When z is critical, the implication imposes no obligation. The zero denominator is excluded by the opposing derivative conditions.",
+      "clause": "critical-point-witness",
+      "conclusion": "A single w must satisfy P′(w) = 0 and the ensuing norm inequality. P′(z) ≠ P′(w) forces z ≠ w, hence the denominator is positive.",
+      "definitions": "Noncriticality and criticality are respectively nonvanishing and vanishing of the algebraic derivative.",
+      "dependencies": "The derivative definition and the definiteness of the C*-norm suffice for the positive denominator.",
+      "hypotheses": "P′(z) ≠ 0. No critical point is given in the hypotheses.",
+      "nonvacuity": "For P(t) = t² and z = 1 in ℂ the witness w = 0 is admissible.",
+      "quantifiers": "For each noncritical z there must be a witness w in the same A.",
+      "scope_and_credit": "The witness and the noncriticality premise are explicit in Krishna's Conjecture 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source's coefficient (n − 1)/n is at most one. Its bound implies the first bound at the same witness, so the printed disjunction has the same truth conditions as the first bound.",
+      "clause": "constant-one-upper-bound",
+      "conclusion": "The secant slope in norm is at most the norm of P′(z), with coefficient one.",
+      "definitions": "The numerator and denominator are norms in A. The quotient and comparison are real.",
+      "dependencies": "The norm and these real operations are provided by the Mathlib imports in the fixed target.",
+      "hypotheses": "The derivative conditions give a strictly positive denominator.",
+      "nonvacuity": "In the quadratic example P(t) = t² at z = 1 with w = 0 the ratio is 1 and the derivative norm is 2.",
+      "quantifiers": "The inequality is required at the same existentially quantified critical point as the derivative condition.",
+      "scope_and_credit": "The coefficient-one norm form appears in Krishna's preprint on p. 5 and in the 2026 journal on p. 43. Krishna's Theorem 2.4 proves degree two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e7fc5bf188a90d1d05c966379a2c3458f1cb4ce46e414c16d298d0221bf34ea5",
+  "repository": "lean4human/L4H-20261209-032221-3A76-CStarSmaleMeanValueConjecture",
+  "reviewer_operation": "site-review-O_-ireM80thpahtbVO8nsXKEfHzlOgiZPdqkQGWSiYI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared Krishna's arXiv:2206.08154v1 pp. 4–5 and the 2026 journal version p. 43 with the frozen manuscript and exact Target.lean. The anchors cover the domain, degree, root tuple, product, algebraic derivative, noncritical point, single critical witness and coefficient-one norm bound. Positive denominator follows from criticality. The second displayed coefficient (n − 1)/n implies the first bound at the same witness. Proposition 2.3 concerns the distinct order strengthening and Theorem 2.4 proves the quadratic case only.",
+  "source_digest": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf",
+  "target_id": "proposition"
+}

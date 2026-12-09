@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A$ be a commutative complex $C^*$-algebra and let $n\\ge 2$ be an integer. For any $a_1,\\ldots,a_n\\in A$, let $P(t)=\\prod_{i=1}^n(t-a_i)$ be the split monic polynomial of degree $n$ evaluated at $t\\in A$.",
+      "id": "algebra-degree-and-roots",
+      "lean_fragment": "∀ (A : Type) [NonUnitalCommCStarAlgebra A] (n : ℕ), 2 ≤ n →\n    ∀ (a : Fin n → A) (z : A)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $P(t)=\\prod_{i=1}^n(t-a_i)$ be the split monic polynomial of degree $n$ evaluated at $t\\in A$.",
+      "id": "polynomial-evaluation",
+      "lean_fragment": "KrishnaSmaleMeanValue.factorProd (List.ofFn fun i => z - a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The derivative is the sum of the products obtained by omitting one factor at a time.",
+      "id": "algebraic-derivative",
+      "lean_fragment": "∑ j : Fin n, KrishnaSmaleMeanValue.factorProd ((List.ofFn fun i => z - a i).eraseIdx j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $z\\in A$ with $P'(z)\\ne0$, does there exist $w\\in A$ with $P'(w)=0$",
+      "id": "critical-point-witness",
+      "lean_fragment": "KrishnaSmaleMeanValue.deriv a z ≠ 0 →\n      ∃ w : A, KrishnaSmaleMeanValue.deriv a w = 0 ∧ 0 < ‖z - w‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}\\le \\lVert P'(z)\\rVert.",
+      "id": "constant-one-upper-bound",
+      "lean_fragment": "‖KrishnaSmaleMeanValue.poly a z - KrishnaSmaleMeanValue.poly a w‖ /\n          ‖z - w‖ ≤ ‖KrishnaSmaleMeanValue.deriv a z‖",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cf0fd83300d785b0634c75641834b4c6947cb9de",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the coefficient-one norm inequality of Conjecture 2.1, with the factor-omission derivative and a positive real denominator.",
+      "credit": "K. Mahesh Krishna proposed the C*-algebraic conjecture in arXiv:2206.08154v1 (2022) and proved degree two in Theorem 2.4. The scalar antecedent is due to Steve Smale.",
+      "motivation": "Smale's complex mean value problem asks for a critical point whose secant slope is controlled by the derivative at a noncritical point. Krishna extends this question to split polynomials over commutative C*-algebras.",
+      "statement": "Let $A$ be a commutative complex $C^*$-algebra and let $n\\ge 2$ be an integer. For any $a_1,\\ldots,a_n\\in A$, let $P(t)=\\prod_{i=1}^n(t-a_i)$ be the split monic polynomial of degree $n$ evaluated at $t\\in A$. For every $z\\in A$ with $P'(z)\\ne0$, does there exist $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}\\le \\lVert P'(z)\\rVert.\n$$",
+      "title": "C*-Algebraic Smale Mean Value Conjecture (Constant 1)"
+    },
+    "zh": {
+      "contribution": "目标形式化猜想 2.1 中常数为 1 的范数上界，按逐项省去因子定义代数导数，并要求实数分母为正。",
+      "credit": "K. Mahesh Krishna 在 2022 年预印本 arXiv:2206.08154v1 提出 C* 代数版本，并在定理 2.4 证明二次情形。复数域前身由 Steve Smale 提出。",
+      "motivation": "斯梅尔的复多项式中值问题要求用非临界点处的导数控制到某个临界点的差商。Krishna 将这一问题推广到交换 C* 代数上的分裂多项式。",
+      "statement": "设 $A$ 为交换复 $C^*$ 代数，$n\\ge 2$ 为整数。对任意 $a_1,\\ldots,a_n\\in A$，令 $P(t)=\\prod_{i=1}^n(t-a_i)$ 为次数恰为 $n$ 的首一分裂多项式，其中 $t\\in A$。对每个满足 $P'(z)\\ne0$ 的 $z\\in A$，是否存在满足 $P'(w)=0$ 的 $w\\in A$，使得\n\n$$\n\\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}\\le \\lVert P'(z)\\rVert.\n$$",
+      "title": "C* 代数上的斯梅尔中值猜想（常数 1）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-032221-3A76-CStarSmaleMeanValueConjecture",
+  "review_scope": {
+    "boundary_cases": "At n = 2 the derivative terms are single factors and the source proves the result. The target allows repeated roots. Its noncriticality implication covers the case that no point has nonzero derivative.",
+    "correspondence": {
+      "conclusion": "There exists a critical w in A with norm quotient bounded above by ‖P′(z)‖. The opposite derivative conditions give ‖z − w‖ > 0.",
+      "correspondence": "The same algebra, degree, factor multiplicities, noncriticality premise, witness and real norm comparison appear in the source, frozen manuscript and Lean. The Chinese and English publication fields express the same proposition.",
+      "definitions": "A finite tuple gives the factors of P. The derivative sums the nonempty products formed by deleting one factor at a time.",
+      "hypotheses": "A is a commutative complex C*-algebra. The split product has at least two factors and z is any point with P′(z) ≠ 0.",
+      "reviewer": "site-review-O_-ireM80thpahtbVO8nsXKEfHzlOgiZPdqkQGWSiYI",
+      "scope": "The reviewed target is the coefficient-one norm form for Type 0 carriers, including nonunital algebras. The degree-dependent bound is stronger and the printed disjunction is equivalent to the coefficient-one form.",
+      "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, §2 pp. 4–5, Conjecture 2.1, first norm bound. The 2026 journal version repeats it on printed p. 43."
+    },
+    "dependencies": "Target.lean imports two Mathlib modules directly and defines the evaluated product, its algebraic derivative, and the proposition.",
+    "domains": "The source quantifies over commutative complex C*-algebras, integer n ≥ 2, A-valued roots and A-valued point witnesses. Lean represents these through NonUnitalCommCStarAlgebra and Fin n with an explicit Type 0 carrier.",
+    "nonvacuity": "For A = ℂ, n = 2, both roots zero and z = 1, the derivative is nonzero and w = 0 meets the inequality.",
+    "preparer": "site-publication-cf0fd83300d785b0634c75641834b4c6947cb9de",
+    "reviewer": "site-review-O_-ireM80thpahtbVO8nsXKEfHzlOgiZPdqkQGWSiYI",
+    "source_sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf",
+    "target_digest": "eea01a23afdab35fc34e02a0eec1ca37d96c83b56ca62716a21f4e2944844eb5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "K. Mahesh Krishna"
+    ],
+    "locator": "arXiv:2206.08154v1, Section 2, pp. 4–5, Conjecture 2.1, first norm inequality. The derivative is defined at the start of Section 2.",
+    "path": "README.md",
+    "prior_credit": "Smale posed the scalar complex mean value problem in 1981, as cited in Krishna’s reference [31]. Krishna proposed the C*-algebra version and proved its degree-two case in Theorem 2.4.",
+    "revision": "cf0fd83300d785b0634c75641834b4c6947cb9de",
+    "sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf"
+  },
+  "source_digest": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf",
+  "sources": {
+    "README.md": {
+      "sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.CStarAlgebra.Classes\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\n\nopen scoped BigOperators\n\n/-- Multiplication of a nonempty list of factors. The empty case is unused for degree at least two. -/\ndef KrishnaSmaleMeanValue.factorProd {A : Type*} [Mul A] [Zero A] : List A → A\n  | [] => 0\n  | [x] => x\n  | x :: tail@(_ :: _) => x * KrishnaSmaleMeanValue.factorProd tail\n\ndef KrishnaSmaleMeanValue.poly {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  KrishnaSmaleMeanValue.factorProd (List.ofFn fun i => z - a i)\n\ndef KrishnaSmaleMeanValue.deriv {A : Type*} [NonUnitalCommRing A] {n : ℕ}\n    (a : Fin n → A) (z : A) : A :=\n  ∑ j : Fin n, KrishnaSmaleMeanValue.factorProd ((List.ofFn fun i => z - a i).eraseIdx j)\n\n/-- Krishna, arXiv:2206.08154v1, Conjecture 2.1 with coefficient one. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : Type) [NonUnitalCommCStarAlgebra A] (n : ℕ), 2 ≤ n →\n    ∀ (a : Fin n → A) (z : A), KrishnaSmaleMeanValue.deriv a z ≠ 0 →\n      ∃ w : A, KrishnaSmaleMeanValue.deriv a w = 0 ∧ 0 < ‖z - w‖ ∧\n        ‖KrishnaSmaleMeanValue.poly a z - KrishnaSmaleMeanValue.poly a w‖ /\n          ‖z - w‖ ≤ ‖KrishnaSmaleMeanValue.deriv a z‖\n",
+    "state": "preparing",
+    "target_digest": "eea01a23afdab35fc34e02a0eec1ca37d96c83b56ca62716a21f4e2944844eb5"
+  },
+  "target_id": "proposition"
+}
