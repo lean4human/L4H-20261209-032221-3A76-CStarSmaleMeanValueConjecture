@@ -24,6 +24,30 @@
           "value": "本题考察交换 C* 代数上分裂多项式的任一非临界点，是否都能找到控制范数差商的临界点。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 2 the derivative terms are single factors and the source proves the result. The target allows repeated roots. Its noncriticality implication covers the case that no point has nonzero derivative.",
+        "correspondence": {
+          "conclusion": "There exists a critical w in A with norm quotient bounded above by ‖P′(z)‖. The opposite derivative conditions give ‖z − w‖ > 0.",
+          "correspondence": "The same algebra, degree, factor multiplicities, noncriticality premise, witness and real norm comparison appear in the source, frozen manuscript and Lean. The Chinese and English publication fields express the same proposition.",
+          "definitions": "A finite tuple gives the factors of P. The derivative sums the nonempty products formed by deleting one factor at a time.",
+          "hypotheses": "A is a commutative complex C*-algebra. The split product has at least two factors and z is any point with P′(z) ≠ 0.",
+          "reviewer": "site-review-O_-ireM80thpahtbVO8nsXKEfHzlOgiZPdqkQGWSiYI",
+          "scope": "The reviewed target is the coefficient-one norm form for Type 0 carriers, including nonunital algebras. The degree-dependent bound is stronger and the printed disjunction is equivalent to the coefficient-one form.",
+          "source_statement": "K. Mahesh Krishna, arXiv:2206.08154v1, §2 pp. 4–5, Conjecture 2.1, first norm bound. The 2026 journal version repeats it on printed p. 43."
+        },
+        "dependencies": "Target.lean imports two Mathlib modules directly and defines the evaluated product, its algebraic derivative, and the proposition.",
+        "domains": "The source quantifies over commutative complex C*-algebras, integer n ≥ 2, A-valued roots and A-valued point witnesses. Lean represents these through NonUnitalCommCStarAlgebra and Fin n with an explicit Type 0 carrier.",
+        "evidence": {
+          "audit_sha256": "ca2ab88efa9605e0d84d67ad4b9eebd00dab02b4cba0ff8a2f8c179d83f22643",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e7fc5bf188a90d1d05c966379a2c3458f1cb4ce46e414c16d298d0221bf34ea5"
+        },
+        "nonvacuity": "For A = ℂ, n = 2, both roots zero and z = 1, the derivative is nonzero and w = 0 meets the inequality.",
+        "preparer": "site-publication-cf0fd83300d785b0634c75641834b4c6947cb9de",
+        "reviewer": "site-review-O_-ireM80thpahtbVO8nsXKEfHzlOgiZPdqkQGWSiYI",
+        "source_sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf",
+        "target_digest": "eea01a23afdab35fc34e02a0eec1ca37d96c83b56ca62716a21f4e2944844eb5"
+      },
       "source": {
         "authors": [
           "K. Mahesh Krishna"
@@ -34,7 +58,7 @@
         "revision": "cf0fd83300d785b0634c75641834b4c6947cb9de",
         "sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eea01a23afdab35fc34e02a0eec1ca37d96c83b56ca62716a21f4e2944844eb5"
     }
   }
