@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-032221-3A76-CStarSmaleMeanValueConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A$ be a commutative complex $C^*$-algebra and let $n\\ge 2$ be an integer. For any $a_1,\\ldots,a_n\\in A$, let $P(t)=\\prod_{i=1}^n(t-a_i)$ be the split monic polynomial of degree $n$ evaluated at $t\\in A$. For every $z\\in A$ with $P'(z)\\ne0$, does there exist $w\\in A$ with $P'(w)=0$ such that\n\n$$\n\\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}\\le \\lVert P'(z)\\rVert.\n$$",
+          "title": "C*-Algebraic Smale Mean Value Conjecture (Constant 1)",
+          "value": "The conjecture asks if every noncritical point of a split polynomial in a commutative C*-algebra admits a critical point that controls the norm of the secant slope."
+        },
+        "zh": {
+          "statement": "设 $A$ 为交换复 $C^*$ 代数，$n\\ge 2$ 为整数。对任意 $a_1,\\ldots,a_n\\in A$，令 $P(t)=\\prod_{i=1}^n(t-a_i)$ 为次数恰为 $n$ 的首一分裂多项式，其中 $t\\in A$。对每个满足 $P'(z)\\ne0$ 的 $z\\in A$，是否存在满足 $P'(w)=0$ 的 $w\\in A$，使得\n\n$$\n\\frac{\\lVert P(z)-P(w)\\rVert}{\\lVert z-w\\rVert}\\le \\lVert P'(z)\\rVert.\n$$",
+          "title": "C* 代数上的斯梅尔中值猜想（常数 1）",
+          "value": "本题考察交换 C* 代数上分裂多项式的任一非临界点，是否都能找到控制范数差商的临界点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "K. Mahesh Krishna"
+        ],
+        "locator": "arXiv:2206.08154v1, Section 2, pp. 4–5, Conjecture 2.1, first norm inequality. The derivative is defined at the start of Section 2.",
+        "path": "README.md",
+        "prior_credit": "Smale posed the scalar complex mean value problem in 1981, as cited in Krishna’s reference [31]. Krishna proposed the C*-algebra version and proved its degree-two case in Theorem 2.4.",
+        "revision": "cf0fd83300d785b0634c75641834b4c6947cb9de",
+        "sha256": "7da692fb9e093b0731017b143f592f73e58900eea94ec0e27c9ce1c55e73eebf"
+      },
+      "state": "preparing",
+      "target_digest": "eea01a23afdab35fc34e02a0eec1ca37d96c83b56ca62716a21f4e2944844eb5"
+    }
+  }
 }
